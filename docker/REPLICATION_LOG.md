@@ -132,7 +132,8 @@ walking_static run (host load ~10):
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/RAL/2022/repos/HITSZ-NRSL__Dynamic-VINS
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/HITSZ-NRSL__Dynamic-VINS.git
+cd HITSZ-NRSL__Dynamic-VINS
 docker build --progress=plain -t osrr/hitsz-nrsl__dynamic-vins:demo .
 mkdir -p /path/to/data   # the bag (579 MB) is downloaded here on the first run, detections cached
 docker run --rm --name osrr_dvins -e ROS_DOMAIN_ID=212 -v /path/to/data:/data osrr/hitsz-nrsl__dynamic-vins:demo
