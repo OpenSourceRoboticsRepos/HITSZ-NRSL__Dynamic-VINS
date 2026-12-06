@@ -64,3 +64,10 @@ docker run --rm --name osrr_dvins -e ROS_DOMAIN_ID=212 -v /path/to/data:/data os
 
 The ROS master runs on port `ROS_MASTER_PORT`, 11512 by default. OpenLORIS (needs a form) and the
 HITSZ/THUSZ bags (expired S3 links, 41-51 GB) are not used.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/hitsz-nrsl__dynamic-vins:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/hitsz-nrsl__dynamic-vins:demo osrr/hitsz-nrsl__dynamic-vins:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
