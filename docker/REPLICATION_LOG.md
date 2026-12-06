@@ -10,17 +10,17 @@ ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/fetch_tum.sh, docker/precompute_detections.py, docker/demo_tum.launch, docker/evaluate_ate.py
 base_image: ros:noetic-ros-base-focal
-gpu_required: no
+gpu_required: "no"
 data: downloaded TUM RGB-D fr3 walking_xyz rosbag (579 MB) + ground truth (also tested walking_static, 515 MB)
 demo: authors' yolo_ros YOLOv5s (CPU) detects objects on every frame -> detections bag; Dynamic-VINS (VO mode, tum_fr3.yaml) runs on RGB-D + detections, with and without detections (ablation), ATE RMSE vs ground truth
 run_command: docker build --progress=plain -t osrr/hitsz-nrsl__dynamic-vins:demo . && docker run --rm --name osrr_dvins -e ROS_DOMAIN_ID=212 -v <data>:/data osrr/hitsz-nrsl__dynamic-vins:demo
 result: success
-result_detail: TUM walking_xyz: ATE RMSE 0.042/0.058 m with YOLO over 2 runs (paper 0.0486), 99% tracked; walking_static 0.038 m with YOLO vs 0.930 m without detections (paper 0.0077 vs 0.3458); YOLOv5s CPU 11.5 FPS
+result_detail: "TUM walking_xyz: ATE RMSE 0.042/0.058 m with YOLO over 2 runs (paper 0.0486), 99% tracked; walking_static 0.038 m with YOLO vs 0.930 m without detections (paper 0.0077 vs 0.3458); YOLOv5s CPU 11.5 FPS"
 fixes: ultralytics Arial.ttf download (HTTP 308) pre-seeded with DejaVu font; yolo_bridge CPU bug (torch.device != "cpu" -> .cuda()) neutralised in wrapper; Sophus a621ff so2.cpp patch; detections precomputed offline because the estimator blocks per frame on exact-stamp detections
 image_size: 5.54 GB
 build_minutes: 11
 work_minutes: 55
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
